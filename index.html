@@ -10,8 +10,15 @@
 <meta property="og:site_name" content="MOONSOUL">
 <meta property="og:title" content="ムーンソウル MOONSOUL｜無料でわかる、あなたのK-ドラマ主人公タイプ">
 <meta property="og:description" content="韓国式サジュ×星座×血液型でわかる、あなたのK-ドラマ主人公タイプ。生年月日と血液型を入れるだけで、運命の主演カードを無料診断。">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moonsoul-saju.github.io/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="MOONSOUL｜あなたの運命は、どのK-ドラマの主人公？">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@moonsoul_saju">
+<meta name="twitter:image" content="https://moonsoul-saju.github.io/og-image.jpg">
+<meta name="twitter:image:alt" content="MOONSOUL｜あなたの運命は、どのK-ドラマの主人公？">
 <meta name="twitter:title" content="ムーンソウル MOONSOUL｜無料でわかる、あなたのK-ドラマ主人公タイプ">
 <meta name="twitter:description" content="韓国式サジュ×星座×血液型でわかる、あなたのK-ドラマ主人公タイプ。生年月日と血液型を入れるだけで、運命の主演カードを無料診断。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120C22'/%3E%3Cpath d='M47 36A15 15 0 1 1 31 15a12 12 0 0 0 16 21Z' fill='%23DDD6FE'/%3E%3Cpath d='M45 9l1.6 3.8L50.4 14.4l-3.8 1.6L45 19.8l-1.6-3.8L39.6 14.4l3.8-1.6z' fill='%23E8C98F'/%3E%3C/svg%3E">
@@ -219,7 +226,7 @@ body.modal-open{overflow:hidden}
 .tokusho summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .tokusho-body{padding:0 13px 11px;font-size:10px;line-height:1.75;color:var(--text3)}
 .tokusho-body p + p{margin-top:5px}
-html[lang="ko"] .foot-legal,html[lang="ko"] .tokusho-body,html[lang="ko"] .cta-lead,html[lang="ko"] .cta-ch-desc,html[lang="ko"] .cta-note-text,html[lang="ko"] .cta-price-note,html[lang="ko"] .cta-micro,html[lang="ko"] .cta-chapters b{word-break:keep-all;overflow-wrap:anywhere}
+html[lang="ko"] .foot-legal,html[lang="ko"] .tokusho-body,html[lang="ko"] .cta-lead,html[lang="ko"] .cta-ch-desc,html[lang="ko"] .cta-note-text,html[lang="ko"] .cta-price-note,html[lang="ko"] .cta-micro,html[lang="ko"] .cta-chapters b,html[lang="ko"] .privacy-badge{word-break:keep-all;overflow-wrap:anywhere}
 
 /* ---------- policy modal / footer legal ---------- */
 .paywall-terms{display:block;width:100%;margin:4px auto 2px;border:0;background:none;color:var(--lav2);font-size:11.5px;line-height:1.55;text-decoration:underline;text-decoration-color:rgba(196,181,253,.4);text-underline-offset:3px;cursor:pointer;padding:8px 4px;letter-spacing:.02em;text-align:center}
@@ -302,6 +309,10 @@ html[lang="ko"] .policy-sec p,html[lang="ko"] .policy-sec li,html[lang="ko"] .po
 .cta-note-arrow svg{width:15px;height:15px;display:block}
 .cta-micro{font-size:10.5px;color:var(--text3);line-height:1.7;margin:11px 0 0}
 
+/* ---------- offline privacy reassurance badge (form + result CTA) ---------- */
+.privacy-badge{display:block;margin:0 0 16px;padding:11px 13px 10px;border-radius:16px;font-size:11.4px;font-weight:600;line-height:1.78;letter-spacing:.005em;color:var(--lav1);background:linear-gradient(150deg,rgba(196,181,253,.16),rgba(232,201,143,.07));border:1px solid rgba(196,181,253,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);overflow-wrap:anywhere}
+.full-cta .privacy-badge{margin:13px 0 0;font-size:11.2px;text-align:left;background:linear-gradient(150deg,rgba(196,181,253,.14),rgba(232,201,143,.06));border-color:rgba(232,201,143,.36)}
+
 </style>
 </head>
 <body>
@@ -357,6 +368,7 @@ html[lang="ko"] .policy-sec p,html[lang="ko"] .policy-sec li,html[lang="ko"] .po
           <span class="form-badge">FREE</span>
         </div>
         <p class="form-sub" data-i18n="formSub">入力内容はこの端末の中だけで計算され、どこにも送信されません。</p>
+        <p class="privacy-badge" id="privacyBadgeForm" data-i18n="privacyBadge">🔒 生年月日・出生時間はサーバーへ一切送信・保存されません（お使いの端末内のみで計算する完全オフライン安心設計）</p>
 
         <div class="field">
           <label class="field-label" for="birthDate"><span data-i18n="labelDate">生年月日</span></label>
@@ -871,6 +883,7 @@ const I18N = {
     ctaNoteLabel:'note 無料記事もどうぞ',
     ctaNoteText:'「血液型と星座だけじゃ物足りない…」韓国式サジュ×星座×血液型でわかる、あなたの韓ドラ主人公タイプ10選（2027年 丁未年）',
     ctaMicro:'※ フル版のお買い求めはBOOTHの販売ページから。デジタル商品の性質上、購入後のキャンセル・返金はお受けできません。',
+    privacyBadge:'🔒 生年月日・出生時間はサーバーへ一切送信・保存されません（お使いの端末内のみで計算する完全オフライン安心設計）',
   },
 
   ko: {
@@ -1009,6 +1022,7 @@ const I18N = {
     ctaNoteLabel:'note 무료 글도 함께 보세요',
     ctaNoteText:'「혈액형과 별자리만으론 부족해…」 한국식 사주×별자리×혈액형으로 알아보는 나의 한드 주인공 타입 10선 (2027년 정미년)',
     ctaMicro:'※ 풀 상세판은 BOOTH 판매 페이지에서 구매할 수 있어요. 디지털 상품 특성상 구매 후 취소·환불은 받을 수 없어요.',
+    privacyBadge:'🔒 생년월일·출생시간은 서버로 전송·저장되지 않습니다 (기기 안에서만 계산하는 완전 오프라인 안심 설계)',
   }
 };
 
@@ -1614,6 +1628,7 @@ function renderFullCta(){
       <p class="cta-price-note">${esc(t.ctaPriceNote)}</p>
     </div>
     <a class="btn btn-gold cta-booth" id="boothCta" href="${BOOTH_URL}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(t.ctaBoothBtn)}</span></a>
+    <p class="privacy-badge" id="privacyBadgeCta">${esc(t.privacyBadge)}</p>
     <a class="cta-note-link" id="noteLink" href="${NOTE_URL}" target="_blank" rel="noopener noreferrer">
       <span class="cta-note-icon" aria-hidden="true">note</span>
       <span class="cta-note-body"><span class="cta-note-label">${esc(t.ctaNoteLabel)}</span><span class="cta-note-text">${esc(t.ctaNoteText)}</span></span>
